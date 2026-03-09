@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toggle-Bar</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        height: 100%;
+        width: 100%;
+    }
+
+
+    nav {
+        background-color: #212121;
+        padding-inline: 12px;
+        min-height: 43px;
+        position: relative;
+
+    }
+
+    nav ul {
+        max-height: 0;
+        overflow: hidden;
+         display: flex;
+        flex-direction: column;
+         gap: 12px;
+         list-style: none;
+        transition: max-height 0.4s linear;
+    }
+    nav li{
+          padding: 10px 0;
+       
+    }
+
+    nav ul.active {
+       
+      
+        max-height: 500px;
+
+    }
+
+    nav .link {
+        color: white;
+        text-decoration: none;
+        cursor: pointer;
+       
+    }
+
+    nav svg {
+
+        display: flex;
+        cursor: pointer;
+        position: absolute;
+        right: 12px;
+        top: 10px;
+    }
+
+    @media(min-width:768px) {
+
+        
+    nav svg {
+        display: none;
+
+    }
+     nav ul {
+        max-height:none;
+        overflow: visible;
+        flex-direction: row;
+        gap:63px;
+        padding:10px 50px;
+
+     }
+
+    }
+</style>
+
+<body>
+    <nav>
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M4 7H20" stroke="white" stroke-width="2" stroke-linecap="round" />
+            <path d="M4 12H20" stroke="white" stroke-width="2" stroke-linecap="round" />
+            <path d="M4 17H20" stroke="white" stroke-width="2" stroke-linecap="round" />
+        </svg>
+
+        <ul>
+            <li><a href="#" class="link">Home</a></li>
+            <li><a href="#" class="link">About Us</a></li>
+            <li><a href="#" class="link">Information</a></li>
+            <li><a href="#" class="link">Contact Us</a></li>
+        </ul>
+
+    </nav>
+
+</body>
+
+<script>
+    let svg = document.querySelector("nav svg");
+    let menu = document.querySelector("nav ul");
+    svg.addEventListener("click", () => {
+       menu.classList.toggle("active");
+
+    })
+
+</script>
+
+</html>
